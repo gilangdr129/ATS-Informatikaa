@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Portofolio - Gilang</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f8;
+    }
+
+    /* ===== LOGIN PAGE ===== */
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+    }
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #007bff;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .login-box button:hover {
+      background: #0056b3;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    /* ===== PORTFOLIO PAGE ===== */
+    .portfolio {
+      display: none;
+    }
+    header {
+      background: #007bff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 12px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    nav button {
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    nav button:hover {
+      background: #007bff;
+      color: white;
+    }
+    nav .logout {
+      margin-left: auto;
+      margin-right: 20px;
+      background: #dc3545;
+      color: white;
+    }
+    nav .logout:hover {
+      background: #a71d2a;
+    }
+    .content {
+      padding: 25px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+    }
+
+    /* ===== SKILL BAR ===== */
+    .skill {
+      margin: 10px 0;
+    }
+    .skill-name {
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    .progress {
+      background: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 20px;
+      background: #007bff;
+      text-align: right;
+      padding-right: 8px;
+      color: white;
+      line-height: 20px;
+      border-radius: 20px 0 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== LOGIN PAGE ===== -->
+  <div class="login-container" id="loginPage">
+    <div class="login-box">
+      <h2>Login Portofolio</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <div class="error" id="errorMsg"></div>
+    </div>
+  </div>
+
+  <!-- ===== PORTFOLIO PAGE ===== -->
+  <div class="portfolio" id="portfolioPage">
+    <header>
+      <h1>Portofolio Gilang</h1>
+      <p>SMKN 20 Jakarta - Rekayasa Perangkat Lunak</p>
+    </header>
+
+    <nav>
+      <button onclick="showContent('dataPribadi')">Data Pribadi</button>
+      <button onclick="showContent('tugas')">Tugas-tugas</button>
+      <button onclick="showContent('project')">Project</button>
+      <button onclick="showContent('lainnya')">Lainnya</button>
+      <button class="logout" onclick="logout()">Logout</button>
+    </nav>
+
+    <div class="content">
+      <!-- Data Pribadi -->
+      <div id="dataPribadi" class="card">
+        <h2>Data Pribadi</h2>
+        <p><b>Nama:</b> Gilang Dianta Ramadhan</p>
+        <p><b>Kelas:</b> X RPL</p>
+        <p><b>Sekolah:</b> SMKN 20 Jakarta</p>
+        <p><b>Alamat:</b> Kampung Makasar, Jakarta Timur</p>
+        <p><b>Hobi:</b> Bermain game, mendengarkan musik</p>
+        <p><b>Email:</b> gilang129@gmail.com</p>
+        <p><b>No. Telepon</b> 08892162498</p>
+      </div>
+
+      <!-- Tugas -->
+      <div id="tugas" class="card" style="display:none;">
+        <h2>Tugas-tugas</h2>
+        <ul>
+          <li>Tugas 1: Membuat program HTML sederhana</li>
+          <li>Tugas 2: Desain form login dengan CSS</li>
+          <li>Tugas 3: Membuat portofolio dengan HTML, CSS, dan JS</li>
+        </ul>
+      </div>
+
+      <!-- Project -->
+      <div id="project" class="card" style="display:none;">
+        <h2>Project</h2>
+        <p><b>Project 1:</b> Website Portofolio pribadi (2025)</p>
+        <p><b>Project 2:</b> Form login</p>
+      </div>
+
+      <!-- Lainnya -->
+      <div id="lainnya" class="card" style="display:none;">
+        <h2>Lainnya</h2>
+        <p>Saya memiliki beberapa keahlian dalam bidang pemrograman dan teknologi. Berikut persentasenya:</p>
+        
+        <div class="skill">
+          <div class="skill-name">HTML</div>
+          <div class="progress"><div class="progress-bar" style="width: 90%;">90%</div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">CSS</div>
+          <div class="progress"><div class="progress-bar" style="width: 80%;">80%</div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">JavaScript</div>
+          <div class="progress"><div class="progress-bar" style="width: 70%;">70%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (user === "Gilang" && pass === "gilangdr_120909") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("portfolioPage").style.display = "block";
+      } else {
+        errorMsg.textContent = "Username atau password salah!";
+      }
+    }
+
+    function showContent(id) {
+      let sections = document.querySelectorAll(".content .card");
+      sections.forEach(sec => sec.style.display = "none");
+      document.getElementById(id).style.display = "block";
+    }
+
+    function logout() {
+      document.getElementById("portfolioPage").style.display = "none";
+      document.getElementById("loginPage").style.display = "flex";
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+      document.getElementById("errorMsg").textContent = "";
+    }
+  </script>
+
+</body>
+</html>
